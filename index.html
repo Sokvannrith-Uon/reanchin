@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汉语词汇测试 - Chinese Vocabulary Test</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #1a5276;
+            margin-bottom: 30px;
+        }
+        .section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            color: #2874a6;
+            border-bottom: 2px solid #2874a6;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+        .question {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-left: 4px solid #ddd;
+            transition: border-color 0.3s;
+        }
+        .question.correct {
+            border-left-color: #27ae60;
+        }
+        .question.incorrect {
+            border-left-color: #e74c3c;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 16px;
+            background-color: #f9f9f9;
+        }
+        .feedback {
+            margin-top: 5px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+        .correct-answer {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .incorrect-answer {
+            color: #e74c3c;
+        }
+        .buttons {
+            text-align: center;
+            margin: 30px 0;
+        }
+        button {
+            background-color: #2e86c1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 0 10px;
+        }
+        button:hover {
+            background-color: #2874a6;
+        }
+        .results {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #eaf2f8;
+        }
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .matching-table th, .matching-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .matching-table th {
+            background-color: #f2f2f2;
+        }
+        .matching-table select {
+            width: 100%;
+        }
+        .matching-definition {
+            width: 70%;
+        }
+    </style>
+</head>
+<body>
+    <h1>汉语词汇测试 - Chinese Vocabulary Test</h1>
+    
+    <div class="section">
+        <h2 class="section-title">I. 选择正确的词 (发生，发现，出现)</h2>
+        <div class="question" id="q1">
+            <label>1. 昨天晚上这里 _________ 了一起交通事故。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="发生">发生</option>
+                <option value="发现">发现</option>
+                <option value="出现">出现</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q2">
+            <label>2. 科学家们 _________ 了一种新的植物种类。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="发生">发生</option>
+                <option value="发现">发现</option>
+                <option value="出现">出现</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q3">
+            <label>3. 他 _________ 在我们面前，大家都很惊讶。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="发生">发生</option>
+                <option value="发现">发现</option>
+                <option value="出现">出现</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q4">
+            <label>4. 我 _________ 现在他比以前自信多了。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="发生">发生</option>
+                <option value="发现">发现</option>
+                <option value="出现">出现</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q5">
+            <label>5. 天空中突然 _________ 了一道彩虹。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="发生">发生</option>
+                <option value="发现">发现</option>
+                <option value="出现">出现</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">II. 选择正确的词 (将，会)</h2>
+        <div class="question" id="q6">
+            <label>6. 他 _________ 成为我们公司的新总裁。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="将">将</option>
+                <option value="会">会</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q7">
+            <label>7. 明天可能 _________ 下雨。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="将">将</option>
+                <option value="会">会</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q8">
+            <label>8. 学校 _________ 组织一场足球比赛。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="将">将</option>
+                <option value="会">会</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q9">
+            <label>9. 我们周末 _________ 去海边玩。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="将">将</option>
+                <option value="会">会</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q10">
+            <label>10. 公司下个月 _________ 举办一场会议。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="将">将</option>
+                <option value="会">会</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+    </div>
+    <div class="section">
+        <h2 class="section-title">III. 选择正确的词 (参观，参加)</h2>
+        <div class="question" id="q11">
+            <label>11. 我们计划明天去博物馆 _________ 。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="参观">参观</option>
+                <option value="参加">参加</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q12">
+            <label>12. 她 _________ 了一个法语课程。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="参观">参观</option>
+                <option value="参加">参加</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q13">
+            <label>13. 他们组织了一次 _________ 工厂的活动。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="参观">参观</option>
+                <option value="参加">参加</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q14">
+            <label>14. 我们打算 _________ 学校的运动会。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="参观">参观</option>
+                <option value="参加">参加</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">IV. 选择正确的词 (办，做)</h2>
+        <div class="question" id="q15">
+            <label>15. 你能帮我 _________ 签证吗？</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="办">办</option>
+                <option value="做">做</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q16">
+            <label>16. 我今天要 _________ 一个蛋糕。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="办">办</option>
+                <option value="做">做</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q17">
+            <label>17. 他在银行工作，专门 _________ 手续。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="办">办</option>
+                <option value="做">做</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q18">
+            <label>18. 这个问题太难了，我 _________ 不到。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="办">办</option>
+                <option value="做">做</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q19">
+            <label>19. 我们打算明天一起 _________ 实验。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="办">办</option>
+                <option value="做">做</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+    </div>
+    <div class="section">
+        <h2 class="section-title">V. 选择正确的词 (运动，体育)</h2>
+        <div class="question" id="q20">
+            <label>20. 我们学校每周都有一节 _________ 课。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="运动">运动</option>
+                <option value="体育">体育</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q21">
+            <label>21. 他是专业的 _________ 员，得过很多奖牌。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="运动">运动</option>
+                <option value="体育">体育</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q22">
+            <label>22. 多做 _________ 对身体健康有好处。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="运动">运动</option>
+                <option value="体育">体育</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q23">
+            <label>23. 学校每年都会举办一次 _________ 比赛。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="运动">运动</option>
+                <option value="体育">体育</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">VI. 选择正确的词 (举办，举行)</h2>
+        <div class="question" id="q24">
+            <label>24. 公司下个月将 _________ 一场年度会议。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="举办">举办</option>
+                <option value="举行">举行</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q25">
+            <label>25. 运动会将在操场上 _________ 。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="举办">举办</option>
+                <option value="举行">举行</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q26">
+            <label>26. 学校计划下周五 _________ 一次音乐会。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="举办">举办</option>
+                <option value="举行">举行</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+        <div class="question" id="q27">
+            <label>27. 他们明天将在北京 _________ 一场发布会。</label>
+            <select>
+                <option value="">-- 请选择 --</option>
+                <option value="举办">举办</option>
+                <option value="举行">举行</option>
+            </select>
+            <div class="feedback"></div>
+        </div>
+    </div>
+    <div class="section">
+        <h2 class="section-title">VII. 匹配题 - 选择正确的词汇匹配定义</h2>
+        <table class="matching-table">
+            <thead>
+                <tr>
+                    <th>定义</th>
+                    <th>选择答案</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr id="m1">
+                    <td class="matching-definition">1. 表示通过观察或研究找到、了解到某事</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="m2">
+                    <td class="matching-definition">2. 计划性和确定性更强，常用于书面语</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="m3">
+                    <td class="matching-definition">3. 加入某个活动、会议或课程</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="m4">
+                    <td class="matching-definition">4. 安排或协调某种正式活动，通常规模较大</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="m5">
+                    <td class="matching-definition">5. 事件的产生，原来不存在的事情出现</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="m6">
+                    <td class="matching-definition">6. 具体的身体活动，可能个人或集体进行</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="m7">
+                    <td class="matching-definition">7. 描述时间或地点上的实际进行</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="m8">
+                    <td class="matching-definition">8. 处理、办理事务</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="m9">
+                    <td class="matching-definition">9. 从隐蔽到显露</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr id="m10">
+                    <td class="matching-definition">10. 口语或日常对话，语气随意，可能发生但不确定</td>
+                    <td>
+                        <select>
+                            <option value="">-- 选择 --</option>
+                            <option value="A">A. 发生</option>
+                            <option value="B">B. 发现</option>
+                            <option value="C">C. 出现</option>
+                            <option value="D">D. 将</option>
+                            <option value="E">E. 会</option>
+                            <option value="F">F. 参观</option>
+                            <option value="G">G. 参加</option>
+                            <option value="H">H. 办</option>
+                            <option value="I">I. 做</option>
+                            <option value="J">J. 举办</option>
+                            <option value="K">K. 举行</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="buttons">
+        <button id="check-answers">检查答案</button>
+        <button id="reset-test">重新开始</button>
+    </div>
+
+    <div class="results" id="results"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 正确答案
+            const correctAnswers = {
+                'q1': '发生',
+                'q2': '发现',
+                'q3': '出现',
+                'q4': '发现',
+                'q5': '出现',
+                'q6': '将',
+                'q7': '会',
+                'q8': '将',
+                'q9': '会',
+                'q10': '将',
+                'q11': '参观',
+                'q12': '参加',
+                'q13': '参观',
+                'q14': '参加',
+                'q15': '办',
+                'q16': '做',
+                'q17': '办',
+                'q18': '做',
+                'q19': '做',
+                'q20': '体育',
+                'q21': '运动',
+                'q22': '运动',
+                'q23': '体育',
+                'q24': '举办',
+                'q25': '举行',
+                'q26': '举办',
+                'q27': '举行',
+                'm1': 'B',
+                'm2': 'D',
+                'm3': 'G',
+                'm4': 'J',
+                'm5': 'A',
+                'm6': 'I',
+                'm7': 'K',
+                'm8': 'H',
+                'm9': 'C',
+                'm10': 'E'
+            };
+            // 检查答案按钮
+            document.getElementById('check-answers').addEventListener('click', function() {
+                let score = 0;
+                const totalQuestions = Object.keys(correctAnswers).length;
+                
+                // 检查填空题目
+                for (let i = 1; i <= 27; i++) {
+                    const questionId = 'q' + i;
+                    const questionElement = document.getElementById(questionId);
+                    const selectedOption = questionElement.querySelector('select').value;
+                    const feedbackElement = questionElement.querySelector('.feedback');
+                    
+                    // 移除之前的样式类
+                    questionElement.classList.remove('correct', 'incorrect');
+                    
+                    if (selectedOption === correctAnswers[questionId]) {
+                        score++;
+                        questionElement.classList.add('correct');
+                        feedbackElement.innerHTML = '<span class="correct-answer">✓ 正确!</span>';
+                    } else if (selectedOption === '') {
+                        feedbackElement.innerHTML = '请选择一个答案';
+                    } else {
+                        questionElement.classList.add('incorrect');
+                        feedbackElement.innerHTML = <span class="incorrect-answer">✗ 不正确。正确答案是: ${correctAnswers[questionId]}</span>;
+                    }
+                }
+                
+                // 检查匹配题目
+                for (let i = 1; i <= 10; i++) {
+                    const matchId = 'm' + i;
+                    const matchElement = document.getElementById(matchId);
+                    const selectedOption = matchElement.querySelector('select').value;
+                    
+                    if (selectedOption === correctAnswers[matchId]) {
+                        score++;
+                        matchElement.style.backgroundColor = '#eaf7ea';
+                    } else if (selectedOption !== '') {
+                        matchElement.style.backgroundColor = '#fdeaea';
+                    } else {
+                        matchElement.style.backgroundColor = '';
+                    }
+                }
+                
+                // 显示得分
+                const resultsElement = document.getElementById('results');
+                resultsElement.textContent = `你的得分: ${score}/${totalQuestions}`;
+
+            });
+            
+            // 重置测试按钮
+            document.getElementById('reset-test').addEventListener('click', function() {
+                // 重置填空题目
+                for (let i = 1; i <= 27; i++) {
+                    const questionId = 'q' + i;
+                    const questionElement = document.getElementById(questionId);
+                    questionElement.querySelector('select').selectedIndex = 0;
+                    questionElement.querySelector('.feedback').textContent = '';
+                    questionElement.classList.remove('correct', 'incorrect');
+                }
+                
+                // 重置匹配题目
+                for (let i = 1; i <= 10; i++) {
+                    const matchId = 'm' + i;
+                    const matchElement = document.getElementById(matchId);
+                    matchElement.querySelector('select').selectedIndex = 0;
+                    matchElement.style.backgroundColor = '';
+                }
+                
+                document.getElementById('results').textContent = '';
+            });
+        });
+    </script>
+</body>
+</html>
